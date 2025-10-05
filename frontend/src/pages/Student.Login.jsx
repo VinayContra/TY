@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React from 'react';
 import { FcGoogle } from 'react-icons/fc'; // Google icon
 
@@ -30,3 +31,14 @@ const StudentLogin = () => {
 };
 
 export default StudentLogin;
+=======
+import React from 'react'
+
+const StudentLogin = () => {
+    return (
+        <div className=''>login</div>
+    )
+}
+
+export default StudentLogin
+>>>>>>> 4eefae8bc87d77e700e6dce208bcf89731626402
