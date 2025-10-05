@@ -1,14 +1,3 @@
-<<<<<<< HEAD
-import React from 'react'
-
-const Home = () => {
-    return (
-        <div>Home</div>
-    )
-}
-
-export default Home
-=======
 import React from "react";
 
 export default function Home() {
@@ -164,4 +153,3 @@ export default function Home() {
     </div>
   );
 }
->>>>>>> 4eefae8bc87d77e700e6dce208bcf89731626402
