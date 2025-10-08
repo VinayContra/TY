@@ -1,0 +1,354 @@
+import React, { useState, useEffect } from "react";
+import {
+  BellIcon,
+  LockClosedIcon,
+  LockOpenIcon,
+} from "@heroicons/react/24/solid";
+import { Menu } from "@headlessui/react";
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
+
+export default function Dashboard() {
+  const [semester, setSemester] = useState(1);
+  const [phases, setPhases] = useState([]);
+  const [selectedPhase, setSelectedPhase] = useState(null);
+  const [activeSection, setActiveSection] = useState("dashboard");
+  const [showNotifications, setShowNotifications] = useState(false);
+
+  // Roadmap data (for semester 1/2)
+  const roadmapData = {
+    1: [
+      {
+        id: 1,
+        title: "Phase 1: MERN Stack Development",
+        duration: "6 months learning + 1 month project",
+        level: "Intermediate",
+        instructor: "Industry Expert Trainer",
+        effort: "8-10 hrs/week",
+        certificate: "Yes, upon completion",
+        description:
+          "Learn full-stack web development using the MERN stack — MongoDB, Express, React, and Node.js. This course helps you build end-to-end applications and prepares you for real-world development challenges.",
+        topics: [
+          "HTML, CSS, JavaScript ES6+",
+          "React Fundamentals & Hooks",
+          "Node.js & Express.js",
+          "MongoDB Database Integration",
+          "Project Deployment",
+        ],
+        objective:
+          "Gain mastery over frontend & backend development, enabling you to build and deploy your own full-stack projects.",
+        charges: "₹499 / month",
+        locked: false,
+      },
+      {
+        id: 2,
+        title: "Phase 2: DSA Mastery",
+        duration: "7 months + 1 month practice",
+        level: "Advanced",
+        instructor: "Senior Software Engineer",
+        effort: "10-12 hrs/week",
+        certificate: "Yes",
+        description:
+          "Develop deep problem-solving skills with Data Structures & Algorithms — a key to cracking top-tier tech interviews.",
+        topics: [
+          "Arrays & Strings",
+          "Recursion & Backtracking",
+          "Trees & Graphs",
+          "Dynamic Programming",
+          "Interview Patterns",
+        ],
+        objective:
+          "Excel in technical interviews by mastering core algorithmic and logical problem-solving skills.",
+        charges: "₹699 / month",
+        locked: true,
+      },
+      {
+        id: 3,
+        title: "Phase 3: Industry Demands",
+        duration: "8 months",
+        level: "Intermediate",
+        instructor: "Industry Professionals",
+        effort: "6-8 hrs/week",
+        certificate: "Yes",
+        description:
+          "Explore trending technologies like AI, Cloud, and DevOps to stay aligned with current market trends.",
+        topics: [
+          "Cloud Basics (AWS, GCP)",
+          "CI/CD Pipelines",
+          "AI & ML Overview",
+          "Industry Tools",
+        ],
+        objective:
+          "Bridge the gap between academic knowledge and real-world industry expectations.",
+        charges: "₹799 / month",
+        locked: true,
+      },
+      {
+        id: 4,
+        title: "Phase 4: Personal Growth & Soft Skills",
+        duration: "6 months",
+        level: "All Levels",
+        instructor: "HR & Communication Experts",
+        effort: "3-4 hrs/week",
+        certificate: "Yes",
+        description:
+          "Focus on communication, interview readiness, and professional etiquette to stand out during placements.",
+        topics: [
+          "Public Speaking",
+          "Resume Writing",
+          "Aptitude Training",
+          "Mock Interviews",
+        ],
+        objective:
+          "Improve confidence, clarity, and overall personal branding for professional success.",
+        charges: "₹299 / month",
+        locked: true,
+      },
+      {
+        id: 5,
+        title: "Phase 5: Internship",
+        duration: "6 months",
+        level: "Practical Experience",
+        instructor: "Industry Partnered Companies",
+        effort: "Variable (Live projects)",
+        certificate: "Internship Certificate",
+        description:
+          "Work on real-world projects with partner companies to gain hands-on experience and build your portfolio.",
+        topics: ["Team Projects", "Real Company Tasks", "Project Reviews"],
+        objective:
+          "Apply all your learning in an industry-grade internship program.",
+        charges: "Free",
+        locked: true,
+      },
+    ],
+  };
+
+  useEffect(() => {
+    setPhases(roadmapData[semester]);
+  }, [semester]);
+
+  const handlePayAndEnroll = () => {
+    alert("🎉 You are now enrolled in this phase! Redirecting to dashboard...");
+    setSelectedPhase(null);
+  };
+
+  return (
+    <div className="min-h-screen flex bg-gradient-to-br from-[#f5e8ff] via-[#fde2f5] to-[#e0f2fe]">
+      {/* Sidebar */}
+      <aside className="w-64 bg-white/70 backdrop-blur-xl shadow-xl p-6 flex flex-col justify-between">
+        <div>
+          <h1 className="text-2xl font-extrabold text-purple-700 mb-10">
+            Placement <span className="text-pink-600">Roadmap</span>
+          </h1>
+          <nav className="space-y-3">
+            {["dashboard", "internship", "placement", "resume"].map((section) => (
+              <button
+                key={section}
+                onClick={() => setActiveSection(section)}
+                className={`w-full text-left px-4 py-2 rounded-lg font-medium transition ${
+                  activeSection === section
+                    ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow"
+                    : "hover:bg-purple-100 text-gray-700"
+                }`}
+              >
+                {section === "dashboard" && "🏠 Dashboard"}
+                {section === "internship" && "💼 Internship"}
+                {section === "placement" && "🎯 Placement"}
+                {section === "resume" && "📄 Resume Builder"}
+              </button>
+            ))}
+          </nav>
+        </div>
+        <p className="text-xs text-gray-500 mt-10">
+          © {new Date().getFullYear()} Placement Roadmap
+        </p>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 p-10 relative">
+        {/* Topbar */}
+        <div className="flex justify-end items-center mb-8 gap-6 relative">
+          {/* Notifications */}
+          <div className="relative">
+            <BellIcon
+              className="w-7 h-7 text-gray-700 cursor-pointer hover:text-pink-600 transition"
+              onClick={() => setShowNotifications(!showNotifications)}
+            />
+            {showNotifications && (
+              <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl p-4 text-sm text-gray-600 border border-gray-100">
+                🔔 No new notifications
+              </div>
+            )}
+          </div>
+
+          {/* Profile */}
+          <Menu as="div" className="relative inline-block text-left">
+            <Menu.Button className="flex items-center gap-2 bg-white/80 px-4 py-2 rounded-lg shadow hover:bg-purple-50 transition">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                alt="Profile"
+                className="w-9 h-9 rounded-full"
+              />
+              <ChevronDownIcon className="w-5 h-5 text-gray-500" />
+            </Menu.Button>
+            <Menu.Items className="absolute right-0 mt-2 w-56 rounded-lg bg-white shadow-xl ring-1 ring-black ring-opacity-5 z-50">
+              <div className="p-2 space-y-1">
+                {[
+                  "My Account",
+                  "Personal Information",
+                  "My Learnings",
+                  "Settings",
+                  "Logout",
+                ].map((item) => (
+                  <Menu.Item key={item}>
+                    {() => (
+                      <button className="w-full text-left px-4 py-2 rounded hover:bg-purple-100 text-gray-700">
+                        {item}
+                      </button>
+                    )}
+                  </Menu.Item>
+                ))}
+              </div>
+            </Menu.Items>
+          </Menu>
+        </div>
+
+        {/* Dashboard Section */}
+        {activeSection === "dashboard" && (
+          <>
+            <h2 className="text-3xl font-bold text-purple-700 mb-8">
+              Your Learning Roadmap
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              {phases.map((phase) => (
+                <div
+                  key={phase.id}
+                  onClick={() => setSelectedPhase(phase)}
+                  className={`p-6 rounded-2xl shadow-lg cursor-pointer transition transform hover:scale-105 ${
+                    phase.locked
+                      ? "bg-gray-100 opacity-75"
+                      : "bg-gradient-to-br from-purple-50 via-pink-50 to-white hover:shadow-pink-200"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <h3
+                      className={`text-xl font-semibold ${
+                        phase.locked ? "text-gray-500" : "text-purple-700"
+                      }`}
+                    >
+                      {phase.title}
+                    </h3>
+                    {phase.locked ? (
+                      <LockClosedIcon className="w-6 h-6 text-gray-400" />
+                    ) : (
+                      <LockOpenIcon className="w-6 h-6 text-green-600" />
+                    )}
+                  </div>
+                  <p className="text-sm text-gray-600 mb-2">{phase.duration}</p>
+                  <p className="text-sm text-gray-500">{phase.objective}</p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* Internship Section */}
+        {activeSection === "internship" && (
+          <div className="text-center mt-20">
+            <h2 className="text-3xl font-bold text-purple-700 mb-4">
+              Internship Section
+            </h2>
+            <p className="text-gray-600 text-lg">
+              🚫 Currently no eligible internships available. Complete more
+              phases to unlock opportunities.
+            </p>
+          </div>
+        )}
+
+        {/* Placement Section */}
+        {activeSection === "placement" && (
+          <div className="text-center mt-20">
+            <h2 className="text-3xl font-bold text-purple-700 mb-4">
+              Placement Section
+            </h2>
+            <p className="text-gray-600 text-lg">
+              🎓 No placement opportunities available yet. Complete all Phases to
+              become eligible.
+            </p>
+          </div>
+        )}
+
+        {/* Resume Builder */}
+        {activeSection === "resume" && (
+          <div className="text-center mt-20">
+            <h2 className="text-3xl font-bold text-purple-700 mb-4">
+              Resume Builder
+            </h2>
+            <p className="text-gray-600 text-lg">
+              ✨ Coming soon: Generate your ATS-compliant resume directly here.
+            </p>
+          </div>
+        )}
+
+        {/* Phase Details Modal */}
+        {selectedPhase && (
+          <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
+            <div className="bg-white/95 rounded-2xl shadow-2xl p-8 w-[90%] max-w-4xl relative overflow-y-auto max-h-[90vh]">
+              <button
+                onClick={() => setSelectedPhase(null)}
+                className="absolute top-4 right-4 text-gray-600 hover:text-red-600 text-2xl"
+              >
+                ✖
+              </button>
+
+              <h2 className="text-3xl font-extrabold text-purple-700 mb-4">
+                {selectedPhase.title}
+              </h2>
+              <p className="text-gray-700 mb-4">
+                <b>Description:</b> {selectedPhase.description}
+              </p>
+              <p className="text-gray-700 mb-4">
+                <b>Duration:</b> {selectedPhase.duration}
+              </p>
+              <p className="text-gray-700 mb-4">
+                <b>Level:</b> {selectedPhase.level}
+              </p>
+              <p className="text-gray-700 mb-4">
+                <b>Instructor:</b> {selectedPhase.instructor}
+              </p>
+              <p className="text-gray-700 mb-4">
+                <b>Effort:</b> {selectedPhase.effort}
+              </p>
+              <p className="text-gray-700 mb-4">
+                <b>Certificate:</b> {selectedPhase.certificate}
+              </p>
+              <p className="text-gray-700 mb-4">
+                <b>Objective:</b> {selectedPhase.objective}
+              </p>
+              <ul className="list-disc list-inside text-gray-700 mb-4">
+                {selectedPhase.topics.map((topic, i) => (
+                  <li key={i}>{topic}</li>
+                ))}
+              </ul>
+              <p className="text-lg font-semibold text-purple-600 mb-6">
+                Course Charges: {selectedPhase.charges}
+              </p>
+
+              {selectedPhase.locked ? (
+                <p className="text-red-500 font-semibold text-center">
+                  🔒 Complete the previous phase to unlock this one.
+                </p>
+              ) : (
+                <button
+                  onClick={handlePayAndEnroll}
+                  className="w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg shadow-lg hover:scale-105 transition font-semibold"
+                >
+                  💳 Pay & Enroll
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
