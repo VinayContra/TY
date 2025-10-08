@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 export default function RoadmapPreview() {
-  const [semester, setSemester] = useState(1);
+
   const [phases, setPhases] = useState([]);
+  const navigate = useNavigate();
+  const student = useSelector((state) => state.student);
+  const [semester, setSemester] = useState(student.studentInfo.semester);
+
 
   const roadmapData = {
     1: [
@@ -44,7 +50,8 @@ export default function RoadmapPreview() {
   }, [semester]);
 
   const handleAgree = () => {
-    alert("✅ Roadmap accepted! Redirecting to Dashboard...");
+    alert("Roadmap accepted! Redirecting to Dashboard...");
+    navigate("/dashboard");
   };
 
   const handleCancel = () => {
@@ -91,6 +98,7 @@ export default function RoadmapPreview() {
         <button
           onClick={handleAgree}
           className="px-10 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl shadow-lg hover:scale-110 transform transition text-lg font-semibold flex items-center gap-2"
+
         >
           ✅ Agree & Get Started
         </button>

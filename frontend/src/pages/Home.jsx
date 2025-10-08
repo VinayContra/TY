@@ -1,8 +1,10 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Home() {
   const [openFAQ, setOpenFAQ] = useState(null);
   const toggleFAQ = (i) => setOpenFAQ(openFAQ === i ? null : i);
+  const navigate = useNavigate();
 
   const faqs = [
     {
@@ -27,10 +29,10 @@ export default function Home() {
           Placement Roadmap
         </h1>
         <div className="space-x-4">
-          <button className="px-4 py-2 border border-purple-600 text-purple-600 rounded-lg hover:bg-purple-50 transition font-medium">
+          <button className="px-4 py-2 border border-purple-600 text-purple-600 rounded-lg hover:bg-purple-50 transition font-medium" onClick={() => navigate("/login")}>
             Log In
           </button>
-          <button className="px-4 py-2 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-lg shadow-md hover:shadow-xl hover:scale-105 transition font-medium">
+          <button className="px-4 py-2 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-lg shadow-md hover:shadow-xl hover:scale-105 transition font-medium" onClick={() => navigate("/login")} >
             Sign Up
           </button>
         </div>
@@ -56,10 +58,10 @@ export default function Home() {
         </div>
         <div className="relative mt-10 md:mt-0 md:ml-16">
           <img
-  src="https://99designs-blog.imgix.net/blog/wp-content/uploads/2019/10/Best_education_website_design_jpg_fr5CCeYR-1.jpg?auto=format&q=60&w=1280&h=720&fit=crop&crop=faces"
-  alt="Placement Roadmap"
-  className="rounded-xl shadow-2xl w-[500px]"
-/>
+            src="https://99designs-blog.imgix.net/blog/wp-content/uploads/2019/10/Best_education_website_design_jpg_fr5CCeYR-1.jpg?auto=format&q=60&w=1280&h=720&fit=crop&crop=faces"
+            alt="Placement Roadmap"
+            className="rounded-xl shadow-2xl w-[500px]"
+          />
 
           <div className="absolute -top-16 -left-16 w-60 h-60 bg-gradient-to-r from-purple-200 to-pink-200 rounded-full blur-3xl opacity-70 animate-pulse"></div>
           <div className="absolute -bottom-16 -right-16 w-60 h-60 bg-gradient-to-r from-pink-200 to-yellow-200 rounded-full blur-3xl opacity-70 animate-pulse"></div>

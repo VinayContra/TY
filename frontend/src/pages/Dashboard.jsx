@@ -6,13 +6,17 @@ import {
 } from "@heroicons/react/24/solid";
 import { Menu } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import { useSelector } from "react-redux";
+
 
 export default function Dashboard() {
-  const [semester, setSemester] = useState(1);
   const [phases, setPhases] = useState([]);
   const [selectedPhase, setSelectedPhase] = useState(null);
   const [activeSection, setActiveSection] = useState("dashboard");
   const [showNotifications, setShowNotifications] = useState(false);
+  const student = useSelector((state) => state.student);
+
+  const [semester, setSemester] = useState(student.studentInfo.semester || 1);
 
   // Roadmap data (for semester 1/2)
   const roadmapData = {
@@ -21,21 +25,16 @@ export default function Dashboard() {
         id: 1,
         title: "Phase 1: MERN Stack Development",
         duration: "6 months learning + 1 month project",
-        level: "Intermediate",
-        instructor: "Industry Expert Trainer",
-        effort: "8-10 hrs/week",
-        certificate: "Yes, upon completion",
         description:
-          "Learn full-stack web development using the MERN stack — MongoDB, Express, React, and Node.js. This course helps you build end-to-end applications and prepares you for real-world development challenges.",
+          "Learn full-stack web development using the MERN stack — MongoDB, Express, React, and Node.js.",
         topics: [
-          "HTML, CSS, JavaScript ES6+",
-          "React Fundamentals & Hooks",
-          "Node.js & Express.js",
-          "MongoDB Database Integration",
-          "Project Deployment",
+          "HTML, CSS, JavaScript",
+          "React Fundamentals",
+          "Node.js + Express.js",
+          "MongoDB & Deployment",
         ],
         objective:
-          "Gain mastery over frontend & backend development, enabling you to build and deploy your own full-stack projects.",
+          "Build end-to-end web applications and prepare for industry-grade development.",
         charges: "₹499 / month",
         locked: false,
       },
@@ -43,21 +42,11 @@ export default function Dashboard() {
         id: 2,
         title: "Phase 2: DSA Mastery",
         duration: "7 months + 1 month practice",
-        level: "Advanced",
-        instructor: "Senior Software Engineer",
-        effort: "10-12 hrs/week",
-        certificate: "Yes",
         description:
-          "Develop deep problem-solving skills with Data Structures & Algorithms — a key to cracking top-tier tech interviews.",
-        topics: [
-          "Arrays & Strings",
-          "Recursion & Backtracking",
-          "Trees & Graphs",
-          "Dynamic Programming",
-          "Interview Patterns",
-        ],
+          "Master problem-solving and algorithmic thinking for interviews.",
+        topics: ["Arrays", "Trees", "Graphs", "Dynamic Programming"],
         objective:
-          "Excel in technical interviews by mastering core algorithmic and logical problem-solving skills.",
+          "Sharpen coding interview skills and improve competitive programming logic.",
         charges: "₹699 / month",
         locked: true,
       },
@@ -65,41 +54,22 @@ export default function Dashboard() {
         id: 3,
         title: "Phase 3: Industry Demands",
         duration: "8 months",
-        level: "Intermediate",
-        instructor: "Industry Professionals",
-        effort: "6-8 hrs/week",
-        certificate: "Yes",
-        description:
-          "Explore trending technologies like AI, Cloud, and DevOps to stay aligned with current market trends.",
-        topics: [
-          "Cloud Basics (AWS, GCP)",
-          "CI/CD Pipelines",
-          "AI & ML Overview",
-          "Industry Tools",
-        ],
+        description: "Focus on trending tools and technologies.",
+        topics: ["Cloud", "AI/ML Basics", "DevOps Fundamentals"],
         objective:
-          "Bridge the gap between academic knowledge and real-world industry expectations.",
+          "Prepare for new-age technologies and project management workflows.",
         charges: "₹799 / month",
         locked: true,
       },
       {
         id: 4,
-        title: "Phase 4: Personal Growth & Soft Skills",
+        title: "Phase 4: Personal Development",
         duration: "6 months",
-        level: "All Levels",
-        instructor: "HR & Communication Experts",
-        effort: "3-4 hrs/week",
-        certificate: "Yes",
         description:
-          "Focus on communication, interview readiness, and professional etiquette to stand out during placements.",
-        topics: [
-          "Public Speaking",
-          "Resume Writing",
-          "Aptitude Training",
-          "Mock Interviews",
-        ],
+          "Improve communication, professional etiquette, and soft skills.",
+        topics: ["Public Speaking", "Mock Interviews", "Resume Writing"],
         objective:
-          "Improve confidence, clarity, and overall personal branding for professional success.",
+          "Develop professional confidence and readiness for placements.",
         charges: "₹299 / month",
         locked: true,
       },
@@ -107,15 +77,145 @@ export default function Dashboard() {
         id: 5,
         title: "Phase 5: Internship",
         duration: "6 months",
-        level: "Practical Experience",
-        instructor: "Industry Partnered Companies",
-        effort: "Variable (Live projects)",
-        certificate: "Internship Certificate",
-        description:
-          "Work on real-world projects with partner companies to gain hands-on experience and build your portfolio.",
-        topics: ["Team Projects", "Real Company Tasks", "Project Reviews"],
+        description: "Gain real-world project experience.",
+        topics: ["Team Collaboration", "Live Projects", "Reports"],
+        objective: "Apply technical knowledge practically in an internship.",
+        charges: "Free",
+        locked: true,
+      },
+    ],
+
+    3: [
+      {
+        id: 1,
+        title: "Phase 1: MERN Stack Development",
+        duration: "6 months learning + 1 month project",
+        description: "Full-stack development with MERN stack.",
+        topics: ["React", "Node.js", "Express", "MongoDB"],
         objective:
-          "Apply all your learning in an industry-grade internship program.",
+          "Develop scalable web apps and deploy your own projects.",
+        charges: "₹499 / month",
+        locked: false,
+      },
+      {
+        id: 2,
+        title: "Phase 2: DSA Mastery",
+        duration: "7 months + 1 month practice",
+        description: "Data structures & algorithms for interviews.",
+        topics: ["Sorting", "Recursion", "Trees", "Graphs", "DP"],
+        objective:
+          "Excel in problem-solving for top tech companies.",
+        charges: "₹699 / month",
+        locked: true,
+      },
+      {
+        id: 3,
+        title: "Phase 3: Industry Demands",
+        duration: "7 months",
+        description: "Learn in-demand technologies.",
+        topics: ["Cloud Basics", "API Design", "Agile Tools"],
+        objective: "Understand tools used in real projects.",
+        charges: "₹799 / month",
+        locked: true,
+      },
+      {
+        id: 4,
+        title: "Phase 4: Personal Development",
+        duration: "2 months",
+        description: "Enhance communication and career readiness.",
+        topics: ["Interview Prep", "Confidence Building"],
+        objective: "Improve professional presentation skills.",
+        charges: "₹299 / month",
+        locked: true,
+      },
+      {
+        id: 5,
+        title: "Phase 5: Internship",
+        duration: "6 months",
+        description: "Apply your skills in real internships.",
+        topics: ["Live Projects", "Intern Reports"],
+        objective:
+          "Get exposure to professional environments.",
+        charges: "Free",
+        locked: true,
+      },
+    ],
+
+    4: [
+      {
+        id: 1,
+        title: "Phase 1: DSA Mastery",
+        duration: "7 months + 1 month practice",
+        description: "Focus on problem-solving and algorithms.",
+        topics: ["Arrays", "Trees", "Graphs", "DP"],
+        objective: "Crack technical interviews with ease.",
+        charges: "₹699 / month",
+        locked: false,
+      },
+      {
+        id: 2,
+        title: "Phase 2: Industry Demands",
+        duration: "7 months",
+        description: "Learn relevant technologies like DevOps and Cloud.",
+        topics: ["AWS Basics", "CI/CD Pipelines"],
+        objective: "Stay industry ready.",
+        charges: "₹799 / month",
+        locked: true,
+      },
+      {
+        id: 3,
+        title: "Phase 3: Personal Development",
+        duration: "3 months",
+        description:
+          "Enhance professional communication and presentation skills.",
+        topics: ["Mock Interviews", "Soft Skills"],
+        objective: "Boost employability readiness.",
+        charges: "₹299 / month",
+        locked: true,
+      },
+      {
+        id: 4,
+        title: "Phase 4: Internship",
+        duration: "6 months",
+        description: "Internship program for live projects.",
+        topics: ["Team projects", "Mentorship"],
+        objective: "Real experience with ongoing projects.",
+        charges: "Free",
+        locked: true,
+      },
+    ],
+
+    5: [
+      {
+        id: 1,
+        title: "Phase 1: DSA Mastery",
+        duration: "6 months + 1 month practice",
+        description:
+          "Sharpen DSA concepts for placement preparation.",
+        topics: ["Linked Lists", "Graphs", "DP"],
+        objective:
+          "Get confident solving coding interview problems.",
+        charges: "₹699 / month",
+        locked: false,
+      },
+      {
+        id: 2,
+        title: "Phase 2: Industry Demands",
+        duration: "5 months",
+        description:
+          "Focus on final year practical technologies.",
+        topics: ["DevOps", "Cloud", "AI Fundamentals"],
+        objective: "Complete your portfolio with practical knowledge.",
+        charges: "₹799 / month",
+        locked: true,
+      },
+      {
+        id: 3,
+        title: "Phase 3: Internship",
+        duration: "6 months",
+        description: "Complete mandatory internship program.",
+        topics: ["Industry Project", "Reports"],
+        objective: "Gain real-time experience.",
         charges: "Free",
         locked: true,
       },
@@ -144,11 +244,10 @@ export default function Dashboard() {
               <button
                 key={section}
                 onClick={() => setActiveSection(section)}
-                className={`w-full text-left px-4 py-2 rounded-lg font-medium transition ${
-                  activeSection === section
-                    ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow"
-                    : "hover:bg-purple-100 text-gray-700"
-                }`}
+                className={`w-full text-left px-4 py-2 rounded-lg font-medium transition ${activeSection === section
+                  ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow"
+                  : "hover:bg-purple-100 text-gray-700"
+                  }`}
               >
                 {section === "dashboard" && "🏠 Dashboard"}
                 {section === "internship" && "💼 Internship"}
@@ -223,17 +322,15 @@ export default function Dashboard() {
                 <div
                   key={phase.id}
                   onClick={() => setSelectedPhase(phase)}
-                  className={`p-6 rounded-2xl shadow-lg cursor-pointer transition transform hover:scale-105 ${
-                    phase.locked
-                      ? "bg-gray-100 opacity-75"
-                      : "bg-gradient-to-br from-purple-50 via-pink-50 to-white hover:shadow-pink-200"
-                  }`}
+                  className={`p-6 rounded-2xl shadow-lg cursor-pointer transition transform hover:scale-105 ${phase.locked
+                    ? "bg-gray-100 opacity-75"
+                    : "bg-gradient-to-br from-purple-50 via-pink-50 to-white hover:shadow-pink-200"
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <h3
-                      className={`text-xl font-semibold ${
-                        phase.locked ? "text-gray-500" : "text-purple-700"
-                      }`}
+                      className={`text-xl font-semibold ${phase.locked ? "text-gray-500" : "text-purple-700"
+                        }`}
                     >
                       {phase.title}
                     </h3>

@@ -4,10 +4,12 @@ import { setStudentInfo } from "../redux/studentSlice";
 import StudentSection from "../Components/StudentSection";
 import CollegeSection from "../Components/CollegeSection";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const StudentInfo = () => {
     const dispatch = useDispatch();
     const student = useSelector((state) => state.student);
+    const navigate = useNavigate();
 
     const [openSections, setOpenSections] = useState({ student: true, college: true });
     const [formData, setFormData] = useState({
@@ -76,6 +78,7 @@ const StudentInfo = () => {
         dispatch(setStudentInfo(formData));
         console.log(student);
         alert("✅ Student & College information saved successfully!");
+        navigate("/roadmap")
     };
 
     return (
@@ -100,7 +103,7 @@ const StudentInfo = () => {
                 />
 
                 <div className="text-center mt-8">
-                    <button type="submit" className="bg-blue-600 text-white px-8 py-2.5 rounded-lg hover:bg-blue-700 transition font-medium shadow-md">
+                    <button type="submit" className="bg-blue-600 text-white px-8 py-2.5 rounded-lg hover:bg-blue-700 transition font-medium shadow-md" >
                         Save Information
                     </button>
                 </div>
