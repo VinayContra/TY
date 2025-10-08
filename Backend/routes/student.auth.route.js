@@ -19,7 +19,7 @@ router.get('/google/callback',
             maxAge: 60 * 60 * 1000
         });
 
-        res.redirect('http://localhost:5173/google-success');
+        res.redirect('http://localhost:5173/student/username');
     }
 );
 
