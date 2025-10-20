@@ -1,16 +1,17 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { fetchStudent, findAndUpdateStudent } from "./studentThunks";
 
 const initialState = {
     googleInfo: {
-        googleId: "", // Google ID from login
-        email: "",    // Email from Google login
+        googleId: "",
+        email: "",
     },
     usernameInfo: {
-        username: "", // From SetUsername page
+        username: "",
     },
     studentInfo: {
-        contactedEmail: "", // Email entered in the form
-        name: "",           // Single Name field
+        contactedEmail: "",
+        name: "",
         mobile: "",
         address: "",
         collegeName: "",
@@ -20,31 +21,67 @@ const initialState = {
         semester: "",
         branch: "",
     },
+    loading: false,
+    error: null,
 };
 
 const studentSlice = createSlice({
     name: "student",
     initialState,
     reducers: {
-        // Set Google login info
         setGoogleInfo: (state, action) => {
-            // action.payload = { googleId, email }
             state.googleInfo = { ...state.googleInfo, ...action.payload };
         },
-
-        // Set username
         setUsername: (state, action) => {
             state.usernameInfo.username = action.payload;
         },
-
-        // Set Student & College Info
         setStudentInfo: (state, action) => {
-            // action.payload = object containing all student/college fields
             state.studentInfo = { ...state.studentInfo, ...action.payload };
         },
-
-        // Reset everything
         resetStudentInfo: () => initialState,
+    },
+    extraReducers: (builder) => {
+
+        builder
+            .addCase(fetchStudent.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(fetchStudent.fulfilled, (state, action) => {
+                state.loading = false;
+                state.studentInfo = { ...state.studentInfo, ...action.payload };
+            })
+            .addCase(fetchStudent.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            });
+
+
+        builder
+            .addCase(findAndUpdateStudent.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(findAndUpdateStudent.fulfilled, (state, action) => {
+                state.loading = false;
+                const payload = action.payload;
+
+                // Update each part if present in the payload
+                if (payload.googleInfo) {
+                    state.googleInfo = { ...state.googleInfo, ...payload.googleInfo };
+                }
+                if (payload.usernameInfo) {
+                    state.usernameInfo = { ...state.usernameInfo, ...payload.usernameInfo };
+                }
+                if (payload.studentInfo) {
+                    state.studentInfo = { ...state.studentInfo, ...payload.studentInfo };
+                }
+                // console.log("initialState")
+            })
+            .addCase(findAndUpdateStudent.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            });
     },
 });
 

@@ -23,15 +23,41 @@ module.exports = function setupPassport() {
         callbackURL: process.env.GOOGLE_CALLBACK_URL
     }, async (accessToken, refreshToken, profile, done) => {
         try {
-            let user = await User.findOne({ googleId: profile.id });
+            let user = await User.findOne({ 'googleInfo.googleId': profile.id });
+
             if (!user) {
                 user = await User.create({
-                    name: profile.displayName,
-                    email: profile.emails[0].value,
-                    googleId: profile.id
+                    email: "",
+                    name: "",
+                    password: "",
+                    googleInfo: {
+                        googleId: profile.id,
+                        email: profile.emails[0].value
+                    },
+                    usernameInfo: {
+                        username: ''
+                    },
+                    studentInfo: {
+                        contactedEmail: '',
+                        name: profile.displayName || '',
+                        mobile: '',
+                        address: '',
+                        collegeName: '',
+                        grNumber: '',
+                        collegeAddress: '',
+                        city: '',
+                        semester: '',
+                        branch: ''
+                    }
                 });
+                user.save();
+                user.isNewlyCreated = true;
+            } else {
+                user.isNewlyCreated = false;
             }
+
             return done(null, user);
+
         } catch (err) {
             return done(err, null);
         }
