@@ -39,7 +39,7 @@ app.use(passport.session());
 setupPassport();
 
 
-app.get('/', (req, res) => res.send("Hello world"));
+app.get('/', (req, res) => res.redirect("http://localhost:5173/login"));
 app.use('/auth', authRoutes);
 app.use("/api", profileRoute)
 app.use("/student", studentRoute);

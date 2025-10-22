@@ -41,18 +41,20 @@ Route.put("/findAndUpdate", verifyUser, async (req, res) => {
 
 Route.post("/uniqUserName", async (req, res) => {
     let { username } = req.body;
-    // console.log("username route hit")
-    console.log(username);
+    console.log("username route hit")
+    // console.log(username);
     const student = await User.findOne({ 'usernameInfo.username': username });
 
     if (!student) {
-        console.log("username not exist")
+        // console.log("username not exist")
         res.status(200).json("userName not found");
     }
     else {
-        console.log("username exist")
+        // console.log("username exist")
         res.status(400).json({ success: false, message: "user name is already exist" });
     };
 
 })
+
+
 module.exports = Route;

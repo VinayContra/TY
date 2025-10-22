@@ -38,6 +38,12 @@ const studentSlice = createSlice({
         setStudentInfo: (state, action) => {
             state.studentInfo = { ...state.studentInfo, ...action.payload };
         },
+        setFullStudentInfo: (state, action) => {
+            const { googleInfo, usernameInfo, studentInfo } = action.payload;
+            if (googleInfo) state.googleInfo = { ...state.googleInfo, ...googleInfo };
+            if (usernameInfo) state.usernameInfo = { ...state.usernameInfo, ...usernameInfo };
+            if (studentInfo) state.studentInfo = { ...state.studentInfo, ...studentInfo };
+        },
         resetStudentInfo: () => initialState,
     },
     extraReducers: (builder) => {
@@ -65,7 +71,7 @@ const studentSlice = createSlice({
             .addCase(findAndUpdateStudent.fulfilled, (state, action) => {
                 state.loading = false;
                 const payload = action.payload;
-
+                // console.log(payload);
                 // Update each part if present in the payload
                 if (payload.googleInfo) {
                     state.googleInfo = { ...state.googleInfo, ...payload.googleInfo };
@@ -85,7 +91,7 @@ const studentSlice = createSlice({
     },
 });
 
-export const { setGoogleInfo, setUsername, setStudentInfo, resetStudentInfo } =
+export const { setGoogleInfo, setUsername, setStudentInfo, resetStudentInfo, setFullStudentInfo } =
     studentSlice.actions;
 
 export default studentSlice.reducer;

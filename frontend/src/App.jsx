@@ -6,6 +6,10 @@ import StudentRegister from "./pages/Student.Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import SetInfo from "./pages/Student.info.jsx";
 import StudentProfile from "./pages/Student.profile.jsx";
+import UserProtected from "./wrapComponents/userProtected.jsx";
+import StudentInfoProtected from "./wrapComponents/StudentInfoProtected.jsx";
+import NotFound from "./pages/NotFound.jsx";
+import IsLoginProtected from "./wrapComponents/IsLoginProtected.jsx";
 
 
 export default function App() {
@@ -13,12 +17,15 @@ export default function App() {
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/dashboard" element={
+          <UserProtected><Dashboard /></UserProtected>
+        } />
         <Route path="/roadmap" element={<RoadmapPreview />} />
-        <Route path="/login" element={<StudentLogin />} />
-        <Route path="/register" element={<StudentRegister />} />
-        <Route path="/student/info" element={<SetInfo />} />
+        <Route path="/login" element={<IsLoginProtected><StudentLogin /></IsLoginProtected>} />
+        <Route path="/register" element={<IsLoginProtected> <StudentRegister /></IsLoginProtected>} />
+        <Route path="/student/info" element={<StudentInfoProtected> <SetInfo /></StudentInfoProtected>} />
         <Route path="/student/profile" element={<StudentProfile />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );

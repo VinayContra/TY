@@ -18,6 +18,7 @@ export default function Dashboard() {
 
   const [semester, setSemester] = useState(student.studentInfo.semester || 1);
 
+
   // Roadmap data (for semester 1/2)
   const roadmapData = {
     1: [

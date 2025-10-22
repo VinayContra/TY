@@ -86,4 +86,35 @@ router.get("/profile", verifyUser, (req, res) => {
     });
 });
 
+router.get("/not-set-info", verifyUser, async (req, res) => {
+    try {
+        // If the user was just created (handled during Google signup)
+        if (req.isNewlyCreated) {
+            return res.json({ redirect: "studentInfo" });
+        }
+
+        const { studentInfo, usernameInfo } = req.user;
+
+        const isStudentInfoIncomplete =
+            !studentInfo ||
+            !studentInfo.name ||
+            !studentInfo.collegeName ||
+            !studentInfo.semester ||
+            !studentInfo.branch;
+
+        const isUsernameEmpty = !usernameInfo || !usernameInfo.username;
+
+        if (isStudentInfoIncomplete || isUsernameEmpty) {
+            return res.json({ redirect: "studentInfo" });
+        }
+
+        return res.json({ redirect: "dashboard" });
+
+    } catch (err) {
+        console.error("Error in not-set-info:", err);
+        return res.status(500).json({ redirect: "login" });
+    }
+});
+
+
 module.exports = router;

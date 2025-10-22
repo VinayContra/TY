@@ -142,11 +142,10 @@ const StudentInfo = () => {
         if (!validate()) return;
 
         // save data to redux
-        dispatch(setStudentInfo(formData));
-        dispatch(findAndUpdateStudent(formData))
+        dispatch(findAndUpdateStudent(formData));
         alert("✅ Information saved successfully!");
-        // console.log(formData);
-        // navigate("/roadmap");
+
+        navigate("/roadmap");
     };
 
     return (
