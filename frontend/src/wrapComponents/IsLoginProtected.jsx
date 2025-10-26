@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { redirect, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const IsLoginProtected = ({ children }) => {
@@ -16,9 +16,15 @@ const IsLoginProtected = ({ children }) => {
                 });
 
                 if (res.status === 200) {
-                    // ✅ User is logged in — redirect to dashboard
-                    alert("⚠️ You are already logged in. Please log out first if you want to log in as a new user.");
-                    navigate("/dashboard");
+                    const res = await axios.get(`${backendURL}/api/not-set-info`, {
+                        withCredentials: true,
+                    });
+                    console.log(res.data);
+                    if (res.data.redirect == "studentInfo") {
+                        navigate("/student/info")
+                    } else {
+                        navigate("/dashboard")
+                    }
                 } else {
                     // ❌ Not logged in — show children (e.g. login/signup)
                     setChecked(true);

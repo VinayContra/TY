@@ -7,10 +7,11 @@ const cors = require("cors");
 const session = require('express-session');
 const passport = require('passport');
 const authRoutes = require("./routes/google.auth.route.js");
-const setupPassport = require('./setup/passport.setup.js');
+const setupPassport = require('./services/passport.services.js');
 const profileRoute = require('./routes/student.auth.route.js');
 const studentRoute = require("./routes/student.route.js");
 const cookieParser = require('cookie-parser');
+const mailService = require("./services/mail.services.js")
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -39,7 +40,10 @@ app.use(passport.session());
 setupPassport();
 
 
-app.get('/', (req, res) => res.redirect("http://localhost:5173/login"));
+app.get('/', async (req, res) => {
+
+    res.redirect("http://localhost:5173/login")
+});
 app.use('/auth', authRoutes);
 app.use("/api", profileRoute)
 app.use("/student", studentRoute);

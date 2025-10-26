@@ -1,6 +1,7 @@
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const User = require('../models/student.user');
+const mailService = require("./mail.services");
 
 module.exports = function setupPassport() {
     // Serialize user into session
@@ -51,6 +52,13 @@ module.exports = function setupPassport() {
                     }
                 });
                 user.save();
+                const userEmail = profile.emails[0].value;
+                setTimeout(() => {
+                    mailService.welcomeEmail(userEmail)
+                        .then(() => console.log(`✅ Welcome email sent to ${userEmail}`))
+                        .catch(err => console.error(`❌ Failed to send welcome email to ${userEmail}:`, err));
+                }, 10 * 60 * 1000);
+
                 user.isNewlyCreated = true;
             } else {
                 user.isNewlyCreated = false;

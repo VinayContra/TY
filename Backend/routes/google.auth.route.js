@@ -10,7 +10,7 @@ router.get('/google/callback',
         try {
             // ✅ Generate JWT
             const token = jwt.sign(
-                { id: req.user._id, email: req.user.googleInfo.email },
+                { email: req.user.googleInfo.email },
                 process.env.JWT_SECRET,
                 { expiresIn: '1h' }
             );
@@ -23,7 +23,7 @@ router.get('/google/callback',
             });
 
             // ✅ Redirect to frontend after successful login
-            const redirectURL = 'http://localhost:5173/dashboard';
+            let redirectURL = 'http://localhost:5173/dashboard';
             if (req.isNewlyCreated) {
                 redirectURL = 'http://localhost:5173/student/info';
             }

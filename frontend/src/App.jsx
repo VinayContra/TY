@@ -9,7 +9,7 @@ import StudentProfile from "./pages/Student.profile.jsx";
 import UserProtected from "./wrapComponents/userProtected.jsx";
 import StudentInfoProtected from "./wrapComponents/StudentInfoProtected.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import IsLoginProtected from "./wrapComponents/IsLoginProtected.jsx";
+import IsLoginProtected from "./wrapComponents/isLoginProtected.jsx";
 
 
 export default function App() {
@@ -18,6 +18,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/dashboard" element={
+
           <UserProtected><Dashboard /></UserProtected>
         } />
         <Route path="/roadmap" element={<RoadmapPreview />} />

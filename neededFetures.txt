@@ -1,1 +1,6 @@
 Authentication – “Who are you?” : in this i am using the 
+[25-10-2025 08:14] Avinash Kshirsagar: ther two new features whatsapp contact
+[25-10-2025 08:14] Avinash Kshirsagar: and gmail contact
+[25-10-2025 08:14] Avinash Kshirsagar: forgot password and OTP verify
+[25-10-2025 08:15] Avinash Kshirsagar: gmail verifying
+[25-10-2025 08:15] Avinash Kshirsagar: for manual login
