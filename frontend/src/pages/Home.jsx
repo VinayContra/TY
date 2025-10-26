@@ -1,8 +1,11 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Footer from "../Components/Footer";
 
 export default function Home() {
   const [openFAQ, setOpenFAQ] = useState(null);
   const toggleFAQ = (i) => setOpenFAQ(openFAQ === i ? null : i);
+  const navigate = useNavigate();
 
   const faqs = [
     {
@@ -22,24 +25,44 @@ export default function Home() {
   return (
     <div className="bg-gradient-to-br from-violet-50 via-purple-50 to-white text-gray-900 font-sans">
       {/* Navbar */}
-      <header className="flex justify-between items-center px-10 py-5 shadow bg-white/80 backdrop-blur sticky top-0 z-50">
-        <h1 className="text-2xl font-extrabold text-purple-700 tracking-wide">
-          Placement Roadmap
-        </h1>
-        <div className="space-x-4">
-          <button className="px-4 py-2 border border-purple-600 text-purple-600 rounded-lg hover:bg-purple-50 transition font-medium">
-            Log In
-          </button>
-          <button className="px-4 py-2 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-lg shadow-md hover:shadow-xl hover:scale-105 transition font-medium">
-            Sign Up
-          </button>
+      {/* Navbar */}
+      <header className="w-full flex justify-center sticky top-4 z-50">
+        <div className="w-[90%] max-w-7xl bg-gradient-to-r from-purple-800 via-purple-900 to-pink-800 text-white backdrop-blur rounded-2xl flex items-center justify-between px-6 py-3 shadow-lg">
+          {/* Left: Logo + Brand */}
+          <div
+            onClick={() => navigate("/")}
+            className="flex items-center space-x-2 cursor-pointer"
+          >
+            <span className="font-extrabold text-xl bg-gradient-to-r from-white to-yellow-300 bg-clip-text text-transparent">
+              Placement Roadmap
+            </span>
+          </div>
+
+          {/* Right: Buttons */}
+          <div className="flex items-center space-x-4">
+            <button
+              onClick={() => navigate("/login")}
+              className="bg-white text-purple-800 px-4 py-2 rounded-md font-semibold hover:bg-pink-100 transition"
+            >
+              Login
+            </button>
+            <button
+              onClick={() => navigate("/register")}
+              className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-4 py-2 rounded-md font-semibold hover:shadow-lg transition"
+            >
+              Sign Up
+            </button>
+          </div>
         </div>
       </header>
 
+
       {/* Hero Section */}
-      <section className="relative flex flex-col md:flex-row items-center justify-between px-10 md:px-20 py-24 overflow-hidden">
-        <div className="max-w-xl z-10">
-          <h2 className="text-5xl md:text-6xl font-extrabold leading-tight mb-6 text-gray-800">
+
+      <section className="relative flex flex-col md:flex-row items-center justify-center md:justify-between px-10 md:px-20 py-20 md:py-0 min-h-screen">
+        {/* Left: Text */}
+        <div className="max-w-xl z-10 flex flex-col justify-center">
+          <h2 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 text-gray-800">
             Don’t Waste Semesters, <br />
             <span className="bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
               Start Right From Day One 🚀
@@ -50,21 +73,25 @@ export default function Home() {
             placement — with personalized roadmaps, curated courses, real
             internships, and resume + placement support.
           </p>
-          <button className="px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg shadow-lg hover:scale-110 transform transition text-lg">
+          <button className="w-auto px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg shadow-lg hover:scale-110 transform transition text-lg">
             Start Your Journey
           </button>
         </div>
-        <div className="relative mt-10 md:mt-0 md:ml-16">
+
+        {/* Right: Image */}
+        <div className="relative mt-10 md:mt-0 md:ml-16 flex-shrink-0">
           <img
-  src="https://99designs-blog.imgix.net/blog/wp-content/uploads/2019/10/Best_education_website_design_jpg_fr5CCeYR-1.jpg?auto=format&q=60&w=1280&h=720&fit=crop&crop=faces"
-  alt="Placement Roadmap"
-  className="rounded-xl shadow-2xl w-[500px]"
-/>
+            src="https://99designs-blog.imgix.net/blog/wp-content/uploads/2019/10/Best_education_website_design_jpg_fr5CCeYR-1.jpg?auto=format&q=60&w=1280&h=720&fit=crop&crop=faces"
+            alt="Placement Roadmap"
+            className="rounded-xl shadow-2xl w-full max-w-md md:max-w-lg"
+          />
 
           <div className="absolute -top-16 -left-16 w-60 h-60 bg-gradient-to-r from-purple-200 to-pink-200 rounded-full blur-3xl opacity-70 animate-pulse"></div>
           <div className="absolute -bottom-16 -right-16 w-60 h-60 bg-gradient-to-r from-pink-200 to-yellow-200 rounded-full blur-3xl opacity-70 animate-pulse"></div>
         </div>
       </section>
+
+
 
       {/* About Section */}
       <section className="px-10 md:px-20 py-20 bg-white text-center">
@@ -114,6 +141,27 @@ export default function Home() {
         </div>
       </section>
 
+
+
+      {/* CTA Section */}
+      <section className="px-6 md:px-20 py-20 bg-gradient-to-r from-pink-500 to-purple-600 text-center text-white">
+        <div className="max-w-3xl mx-auto">
+          <h3 className="text-3xl md:text-4xl font-extrabold mb-6 leading-snug">
+            Let’s Begin Together
+          </h3>
+          <p className="mb-8 text-lg md:text-xl text-pink-100 leading-relaxed">
+            This is just the start — together we’ll build a platform that becomes
+            every student’s go-to guide for placements.
+          </p>
+          <button
+            onClick={() => navigate("/register")}
+            className="px-8 py-3 bg-white text-purple-700 font-bold rounded-lg shadow-lg hover:scale-110 transition"
+          >
+            Sign Up Now
+          </button>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="px-10 md:px-20 py-20 bg-white">
         <h3 className="text-3xl font-bold text-center mb-10">Frequently Asked Questions</h3>
@@ -136,22 +184,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-10 md:px-20 py-20 bg-gradient-to-r from-pink-500 to-purple-600 text-center text-white">
-        <h3 className="text-3xl font-extrabold mb-6">Let’s Begin Together</h3>
-        <p className="mb-6 text-lg">
-          This is just the start — together we’ll build a platform that becomes
-          every student’s go-to guide for placements.
-        </p>
-        <button className="px-8 py-3 bg-white text-purple-700 font-bold rounded-lg shadow hover:scale-110 transition">
-          Sign Up Now
-        </button>
-      </section>
+      {/* Footer with extra top padding */}
+      <div className="mt-12">
+        <Footer />
+      </div>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 text-center py-6">
-        © {new Date().getFullYear()} Placement Roadmap · All Rights Reserved
-      </footer>
     </div>
   );
 }

@@ -1,29 +1,104 @@
-import React from 'react';
-import { FcGoogle } from 'react-icons/fc'; // Google icon
+import React from "react";
+import { FaFacebook, FaApple } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+import { Link } from "react-router-dom";
 
 const StudentLogin = () => {
+    const SERVER_URL = `${import.meta.env.VITE_BACKEND_URL}`;
     const handleGoogleLogin = () => {
-        // Redirect to your backend or OAuth endpoint
-        window.location.href = 'http://localhost:3000/auth/google';
+        window.location.href = `${SERVER_URL}/auth/google`;
+    };
+
+    const handleUpcomingFeature = (platform) => {
+        alert(`${platform} login is an upcoming feature!`);
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-400 to-purple-500">
-            <div className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-sm text-center">
-                <h2 className="text-3xl font-bold mb-6 text-gray-800">Student Login</h2>
-                <p className="mb-8 text-gray-600">Login with your Google account</p>
+        <div className="min-h-screen bg-gradient-to-br from-violet-50 via-purple-50 to-white flex items-center justify-center px-4">
+            <div className="w-full max-w-5xl bg-white/70 backdrop-blur-xl shadow-2xl rounded-2xl overflow-hidden flex flex-col md:flex-row">
+                {/* Left Side */}
+                <div className="md:w-1/2 bg-gradient-to-br from-purple-700 to-pink-600 text-white p-10 flex flex-col justify-center">
+                    <h1 className="text-4xl font-extrabold mb-4 leading-tight">
+                        Welcome Back <br /> to Placement Roadmap
+                    </h1>
+                    <div className="h-1 w-20 bg-white mb-6"></div>
+                    <p className="text-gray-100 text-lg leading-relaxed">
+                        Sign in to continue your journey towards mastering skills and achieving your goals.
+                    </p>
+                </div>
 
-                <button
-                    onClick={handleGoogleLogin}
-                    className="flex items-center justify-center w-full bg-white border border-gray-300 rounded-lg py-3 px-4 hover:shadow-md transition-shadow duration-300"
-                >
-                    <FcGoogle size={24} className="mr-3" />
-                    <span className="text-gray-700 font-medium">Login with Google</span>
-                </button>
+                {/* Right Side */}
+                <div className="md:w-1/2 flex justify-center items-center p-10">
+                    <div className="w-full max-w-sm">
+                        {/* Title */}
+                        <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+                            Sign In to Your Account
+                        </h2>
 
-                <p className="mt-6 text-gray-500 text-sm">
-                    By signing in, you agree to our <span className="underline">Terms of Service</span> and <span className="underline">Privacy Policy</span>.
-                </p>
+                        {/* Social Buttons */}
+                        <button
+                            onClick={() => handleUpcomingFeature("Facebook")}
+                            className="w-full border border-gray-300 py-3 rounded-md mb-3 flex items-center justify-center gap-2 hover:bg-gray-50 transition"
+                        >
+                            <FaFacebook className="text-blue-600 w-5 h-5" />
+                            Continue with Facebook
+                        </button>
+
+                        <button
+                            onClick={handleGoogleLogin}
+                            className="w-full border border-gray-300 py-3 rounded-md mb-3 flex items-center justify-center gap-2 hover:bg-gray-50 transition"
+                        >
+                            <FcGoogle className="w-5 h-5" />
+                            Continue with Google
+                        </button>
+
+                        <button
+                            onClick={() => handleUpcomingFeature("Apple")}
+                            className="w-full border border-gray-300 py-3 rounded-md mb-5 flex items-center justify-center gap-2 hover:bg-gray-50 transition"
+                        >
+                            <FaApple className="w-5 h-5" />
+                            Continue with Apple
+                        </button>
+
+                        {/* Divider */}
+                        <div className="flex items-center my-4">
+                            <div className="flex-grow border-t border-gray-300"></div>
+                            <span className="mx-2 text-gray-500">or</span>
+                            <div className="flex-grow border-t border-gray-300"></div>
+                        </div>
+
+                        {/* Email Input */}
+                        <input
+                            type="email"
+                            placeholder="Email address"
+                            className="w-full border border-gray-300 rounded-md p-3 mb-4 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
+                        />
+
+                        {/* Checkbox */}
+                        <div className="flex items-center mb-5">
+                            <input type="checkbox" id="keepSignedIn" className="mr-2 accent-purple-600" />
+                            <label htmlFor="keepSignedIn" className="text-gray-600 text-sm">
+                                Keep me signed in until I sign out
+                            </label>
+                        </div>
+
+                        {/* Sign In Button */}
+                        <button className="w-full bg-gradient-to-r from-purple-600 to-pink-500 text-white py-3 rounded-md text-lg font-semibold hover:scale-105 transition shadow-lg">
+                            Sign In
+                        </button>
+
+                        {/* Sign Up Link */}
+                        <p className="text-center text-gray-600 text-sm mt-5">
+                            Not a member yet?{" "}
+                            <Link
+                                to="/register"
+                                className="text-purple-600 font-bold hover:underline text-base"
+                            >
+                                Sign Up
+                            </Link>
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     );

@@ -6,10 +6,13 @@ const app = express();
 const cors = require("cors");
 const session = require('express-session');
 const passport = require('passport');
-const authRoutes = require("./routes/student.auth.route");
-const setupPassport = require('./setup/passport.setup.js');
+const authRoutes = require("./routes/google.auth.route.js");
+const setupPassport = require('./services/passport.services.js');
+const profileRoute = require('./routes/student.auth.route.js');
+const studentRoute = require("./routes/student.route.js");
+const cookieParser = require('cookie-parser');
+const mailService = require("./services/mail.services.js")
 
-// ---------- Middleware ----------
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -17,6 +20,8 @@ app.use(cors({
     origin: "http://localhost:5173",
     credentials: true
 }));
+
+app.use(cookieParser());
 
 app.use(session({
     secret: process.env.SESSION_SECRET || 'keyboard cat',
@@ -29,13 +34,18 @@ app.use(session({
     }
 }));
 
-// Passport setup
+
 app.use(passport.initialize());
 app.use(passport.session());
-setupPassport();  // call the setup function
+setupPassport();
 
-// ---------- Routes ----------
-app.get('/', (req, res) => res.send("Hello world"));
+
+app.get('/', async (req, res) => {
+
+    res.redirect("http://localhost:5173/login")
+});
 app.use('/auth', authRoutes);
+app.use("/api", profileRoute)
+app.use("/student", studentRoute);
 
 module.exports = app;

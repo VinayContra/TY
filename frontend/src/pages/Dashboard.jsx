@@ -224,7 +224,6 @@ const CoursePageSimulation = ({ phase, onBack, onMarkAsDone }) => {
 
 
 export default function Dashboard() {
-  const [semester, setSemester] = useState(1);
   const [phases, setPhases] = useState([]);
   const [selectedPhase, setSelectedPhase] = useState(null);
   const [activeSection, setActiveSection] = useState("dashboard");
