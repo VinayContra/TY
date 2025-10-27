@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setStudentInfo } from "../redux/studentSlice";
-import StudentSection from "../Components/StudentSection";
-import CollegeSection from "../Components/CollegeSection";
+import StudentSection from "./Sections/StudentSection";
+import CollegeSection from "./Sections/CollegeSection";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { findAndUpdateStudent } from "../redux/studentThunks";

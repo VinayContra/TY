@@ -46,3 +46,20 @@ export const findAndUpdateStudent = createAsyncThunk(
         }
     }
 );
+
+export const LogoutUser = createAsyncThunk(
+    "student/logout",
+    async (_, { rejectWithValue }) => {
+        try {
+            const response = await axios.post(
+                `${import.meta.env.VITE_BACKEND_URL}/api/logout`,
+                {},
+                { withCredentials: true } // include cookies if required
+            );
+
+            return response.data;
+        } catch (err) {
+            return rejectWithValue(err.response?.data || "Logout failed");
+        }
+    }
+)

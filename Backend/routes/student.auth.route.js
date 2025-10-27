@@ -73,10 +73,16 @@ router.post("/login", async (req, res) => {
 });
 
 
-router.get("/logout", (req, res) => {
-    res.clearCookie("token", { httpOnly: true, sameSite: "lax", secure: false });
-    res.json({ message: "Logged out successfully" });
+router.post("/logout", (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: false, // not using env, so keep it fixed to false
+    });
+
+    return res.status(200).json({ message: "Logged out successfully" });
 });
+
 
 
 router.get("/profile", verifyUser, (req, res) => {

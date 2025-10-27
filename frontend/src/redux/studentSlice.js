@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchStudent, findAndUpdateStudent } from "./studentThunks";
+import { fetchStudent, findAndUpdateStudent, LogoutUser } from "./studentThunks";
 
 const initialState = {
     googleInfo: {
@@ -87,6 +87,22 @@ const studentSlice = createSlice({
             .addCase(findAndUpdateStudent.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
+            });
+
+        builder
+            .addCase(LogoutUser.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+                state.message = null;
+            })
+            .addCase(LogoutUser.fulfilled, (state, action) => {
+                state.loading = false;
+                state.isAuthenticated = false;
+                state.message = action.payload?.message || "Logout successful";
+            })
+            .addCase(LogoutUser.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload || "Logout failed";
             });
     },
 });

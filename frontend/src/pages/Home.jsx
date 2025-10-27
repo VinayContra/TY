@@ -1,26 +1,13 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Footer from "../Components/Footer";
+import Footer from "./Sections/Footer";
+import { faqs } from "../redux/coursesDashboard.data"
 
 export default function Home() {
   const [openFAQ, setOpenFAQ] = useState(null);
   const toggleFAQ = (i) => setOpenFAQ(openFAQ === i ? null : i);
   const navigate = useNavigate();
 
-  const faqs = [
-    {
-      q: "Why this platform?",
-      a: "Many students waste 2–3 semesters figuring out what to do and where to learn. Our platform removes that confusion by giving a ready roadmap.",
-    },
-    {
-      q: "How does the roadmap work?",
-      a: "You get a semester-by-semester personalized plan with curated courses, internships, and milestones. It adapts based on your current year.",
-    },
-    {
-      q: "What makes it different?",
-      a: "We don’t overload you with 100s of options. Instead, you get the best, sorted, limited courses — a clear and simple path.",
-    },
-  ];
 
   return (
     <div className="bg-gradient-to-br from-violet-50 via-purple-50 to-white text-gray-900 font-sans">

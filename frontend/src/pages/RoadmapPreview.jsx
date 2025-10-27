@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { roadmapData_2 as roadmapData } from "../redux/coursesDashboard.data"
 
 export default function RoadmapPreview() {
 
@@ -8,42 +9,6 @@ export default function RoadmapPreview() {
   const navigate = useNavigate();
   const student = useSelector((state) => state.student);
   const [semester, setSemester] = useState(student.studentInfo.semester);
-
-
-  const roadmapData = {
-    1: [
-      { title: "Phase 1: MERN Stack", duration: "6 months learning + 1 month project" },
-      { title: "Phase 2: DSA", duration: "7 months learning + 1 month practice" },
-      { title: "Phase 3: Industry Demands", duration: "8 months" },
-      { title: "Phase 4: Personal Requirements", duration: "6 months" },
-      { title: "Phase 5: Internship", duration: "6 months" },
-    ],
-    2: [
-      { title: "Phase 1: MERN Stack", duration: "6 months learning + 1 month project" },
-      { title: "Phase 2: DSA", duration: "7 months learning + 1 month practice" },
-      { title: "Phase 3: Industry Demands", duration: "8 months" },
-      { title: "Phase 4: Personal Requirements", duration: "6 months" },
-      { title: "Phase 5: Internship", duration: "6 months" },
-    ],
-    3: [
-      { title: "Phase 1: MERN Stack", duration: "6 months learning + 1 month project" },
-      { title: "Phase 2: DSA", duration: "7 months learning + 1 month practice" },
-      { title: "Phase 3: Industry Demands", duration: "7 months" },
-      { title: "Phase 4: Personal Requirements", duration: "2 months" },
-      { title: "Phase 5: Internship", duration: "6 months" },
-    ],
-    4: [
-      { title: "Phase 1: DSA", duration: "7 months learning + 1 month practice" },
-      { title: "Phase 2: Industry Demands", duration: "7 months" },
-      { title: "Phase 3: Personal Requirements", duration: "3 months" },
-      { title: "Phase 4: Internship", duration: "6 months" },
-    ],
-    5: [
-      { title: "Phase 1: DSA", duration: "6 months learning + 1 month practice" },
-      { title: "Phase 2: Industry Demands", duration: "5 months" },
-      { title: "Phase 3: Internship", duration: "6 months" },
-    ],
-  };
 
   useEffect(() => {
     setPhases(roadmapData[semester] || roadmapData[1]);
