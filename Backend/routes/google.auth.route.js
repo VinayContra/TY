@@ -3,7 +3,7 @@ const passport = require('passport');
 const jwt = require('jsonwebtoken');
 
 router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
-
+const frontenURL = process.env.Frontend_Url;
 router.get('/google/callback',
     passport.authenticate('google', { failureRedirect: '/' }),
     (req, res) => {
@@ -23,9 +23,9 @@ router.get('/google/callback',
             });
 
             // ✅ Redirect to frontend after successful login
-            let redirectURL = 'http://localhost:5173/dashboard';
+            let redirectURL = `${frontenURL}/dashboard`;
             if (req.isNewlyCreated) {
-                redirectURL = 'http://localhost:5173/student/info';
+                redirectURL = `${frontenURL}/student/info`;
             }
             else {
                 const { studentInfo, usernameInfo } = req.user;
@@ -40,7 +40,7 @@ router.get('/google/callback',
                 const isUsernameEmpty = !usernameInfo || !usernameInfo.username;
 
                 if (isStudentInfoIncomplete || isUsernameEmpty) {
-                    redirectURL = 'http://localhost:5173/student/info';
+                    redirectURL = `${frontenURL}/student/info`;
                 }
             }
             res.redirect(redirectURL);
