@@ -131,7 +131,6 @@ const CollegeSection = ({ open, toggleSection, formData, errors, handleChange })
                                     <option value="2">2nd Semester</option>
                                     <option value="3">3rd Semester</option>
                                     <option value="4">4th Semester</option>
-                                    <option value="5">5th Semester</option>
                                 </select>
                                 {errors.semester && (
                                     <p className="text-red-600 text-sm mt-1">{errors.semester}</p>

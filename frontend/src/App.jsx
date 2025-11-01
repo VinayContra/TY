@@ -30,7 +30,7 @@ export default function App() {
 
           <UserProtected><Dashboard /></UserProtected>
         } />
-        <Route path="/roadmap" element={<RoadmapPreview />} />
+        <Route path="/roadmap" element={<UserProtected><RoadmapPreview /></UserProtected>} />
         <Route path="/login" element={<IsLoginProtected><StudentLogin /></IsLoginProtected>} />
         <Route path="/register" element={<IsLoginProtected> <StudentRegister /></IsLoginProtected>} />
         <Route path="/student/info" element={<StudentInfoProtected> <SetInfo /></StudentInfoProtected>} />

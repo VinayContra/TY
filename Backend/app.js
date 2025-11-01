@@ -13,6 +13,7 @@ const studentRoute = require("./routes/student.route.js");
 const cookieParser = require('cookie-parser');
 const mailService = require("./services/mail.services.js")
 const fileRoutes = require("./routes/file.save.route.js");
+const phaseRoutes = require("./routes/student.course.js");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -53,5 +54,7 @@ app.use('/auth', authRoutes);
 app.use("/api", profileRoute)
 app.use("/student", studentRoute);
 app.use("/api/files", fileRoutes);
+app.use("/api/phases", phaseRoutes);
+
 
 module.exports = app;

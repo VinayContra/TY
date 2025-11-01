@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { roadmapData_2 as roadmapData } from "../redux/coursesDashboard.data"
+import { roadmapData as mapData } from "../redux/coursesDashboard.data";
+import { useDispatch } from "react-redux";
+import { setPhasesInDB } from "../redux/phasesThunks";
+
 
 export default function RoadmapPreview() {
+  const dispatch = useDispatch();
 
   const [phases, setPhases] = useState([]);
   const navigate = useNavigate();
@@ -11,11 +15,13 @@ export default function RoadmapPreview() {
   const [semester, setSemester] = useState(student.studentInfo.semester);
 
   useEffect(() => {
-    setPhases(roadmapData[semester] || roadmapData[1]);
+    setPhases(mapData[semester || 1]);
   }, [semester]);
 
   const handleAgree = () => {
     alert("Roadmap accepted! Redirecting to Dashboard...");
+    console.log(semester, "  ", phases)
+    dispatch(setPhasesInDB(phases));
     navigate("/dashboard");
   };
 

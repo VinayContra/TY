@@ -25,7 +25,7 @@ Route.put("/findAndUpdate", verifyUser, async (req, res) => {
                 branch: req.body.branch || student.studentInfo.branch,
             },
         };
-        console.log("data updated in backend", updateData);
+        // console.log("data updated in backend", updateData);
         // Update in database
         const updatedStudent = await User.findByIdAndUpdate(
             student._id,
