@@ -23,9 +23,7 @@ export default function UserProtected({ children }) {
                 );
 
                 if (res.status === 200) {
-                    // Save backend student data to Redux
                     dispatch(setFullStudentInfo(res.data.user));
-                    // console.log("student", student);
                     setIsAuthenticated(true);
                 } else {
                     setIsAuthenticated(false);

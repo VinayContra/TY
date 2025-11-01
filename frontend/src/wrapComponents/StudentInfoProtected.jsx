@@ -16,7 +16,6 @@ const StudentInfoProtected = ({ children }) => {
                 });
 
                 if (res.data?.redirect === "studentInfo") {
-                    // ✅ allow rendering the children (protected page)
                     setAllowed(true);
                 } else if (res.data?.redirect === "dashboard") {
                     navigate("/dashboard");

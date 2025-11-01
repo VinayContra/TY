@@ -2,7 +2,6 @@ import { useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/solid";
 
 export default function CertificatesSection({ setActiveSection, certificates, setCertificates }) {
-    // Certificates Functions
     const [certFilterTerm, setCertFilterTerm] = useState("");
 
     const handleCertificateUpload = (e) => {

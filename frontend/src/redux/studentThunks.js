@@ -33,7 +33,7 @@ export const findAndUpdateStudent = createAsyncThunk(
             const res = await axios.put(`${API_URL}/student/findAndUpdate`, formData, {
                 withCredentials: true,
             });
-            // console.log("respoce", res.data);
+            console.log("call from find and update thunks");
             if (res.status === 200) {
                 return res.data;
             } else {

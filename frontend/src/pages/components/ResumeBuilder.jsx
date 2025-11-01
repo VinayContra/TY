@@ -1,11 +1,11 @@
 import { useState } from "react";
 
-export default function ResumeBuilder({ setActiveSection, userProfile }) {
-    const [resumeSkills, setResumeSkills] = useState([]);
+export default function ResumeBuilder({ setActiveSection, userProfile, resumeSkills }) {
+    // const [resumeSkills, setResumeSkills] = useState([]);
     const [customSkills, setCustomSkills] = useState([]);
     const [newCustomSkill, setNewCustomSkill] = useState("");
     const [uploadedResume, setUploadedResume] = useState(null);
-
+    console.log(resumeSkills);
     const handleAddCustomSkill = () => {
         if (newCustomSkill.trim()) {
             setCustomSkills([...customSkills, newCustomSkill.trim()]);

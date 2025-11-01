@@ -12,7 +12,7 @@ const Logout = () => {
         dispatch(LogoutUser())
             .unwrap()
             .then(() => {
-                navigate("/login"); // redirect after successful logout
+                navigate("/login");
             })
             .catch((err) => {
                 console.error("Logout failed:", err);

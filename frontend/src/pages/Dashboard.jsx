@@ -28,10 +28,12 @@ import CourseList from "./components/CourseList";
 import Sidebar from "./components/Sidebar";
 import HelpSection from "./components/HelpSection";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 
 
 export default function Dashboard() {
-  const [semester, setSemester] = useState(1);
+  const student = useSelector((state) => state.student);
+  const [semester, setSemester] = useState(student.studentInfo.semester || 1);
   const [phases, setPhases] = useState([]);
   const [selectedPhase, setSelectedPhase] = useState(null);
   const [activeSection, setActiveSection] = useState("dashboard");
@@ -77,6 +79,8 @@ export default function Dashboard() {
   const [currentPhaseId, setCurrentPhaseId] = useState(null);
 
 
+
+
   const [userProfile, setUserProfile] = useState({
     personal: {
       name: "John Doe",
@@ -99,6 +103,8 @@ export default function Dashboard() {
   const [progress, setProgress] = useState(0);
   const [phase1Completed, setPhase1Completed] = useState(false);
   const [certificates, setCertificates] = useState([]);
+  const [resumeSkills, setResumeSkills] = useState([]);
+
 
   const navigate = useNavigate();
 
@@ -147,7 +153,7 @@ export default function Dashboard() {
               phaseId: phase.id,
               title: `Certificate: ${phase.title}`,
               phase: phase.title.split(":")[0].trim(),
-              skill: phase.skills.join(", "),
+              skill: (Array.isArray(phase.skills) ? phase.skills.join(", ") : ""),
               date: new Date().toISOString().split("T")[0],
             }
           ]);
@@ -166,7 +172,12 @@ export default function Dashboard() {
           }));
 
           // 3. Update global resume state with skills
-          setResumeSkills(prev => [...new Set([...prev, ...phase.skills])]);
+          setResumeSkills(prev => [
+            ...new Set([
+              ...prev,
+              ...((Array.isArray(phase.skills) ? phase.skills : []))
+            ])
+          ]);
 
           // 4. Send completion notification for next phase availability
           const nextPhaseId = phase.id + 1;
@@ -410,7 +421,7 @@ export default function Dashboard() {
         )}
 
         {activeSection === "resume" && (
-          <ResumeBuilder setActiveSection={setActiveSection} userProfile={userProfile} ></ResumeBuilder>
+          <ResumeBuilder setActiveSection={setActiveSection} userProfile={userProfile} resumeSkills={resumeSkills}></ResumeBuilder>
         )}
 
         {activeSection === "help" && (

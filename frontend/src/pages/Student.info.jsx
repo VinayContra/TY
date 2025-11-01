@@ -46,15 +46,12 @@ const StudentInfo = () => {
         setErrors((prev) => ({ ...prev, [name]: "" }));
     };
 
-    // ✅ Username change handler with real-time availability check
     const handleUsernameChange = (e) => {
         const value = e.target.value.trim();
 
-        // Update username field immediately
         setFormData((prev) => ({ ...prev, username: value }));
         setStatus(null);
 
-        // Don't check empty values
         if (value.length === 0) {
             setStatus(null);
             return;
@@ -71,7 +68,6 @@ const StudentInfo = () => {
                 { withCredentials: true }
             )
             .then((res) => {
-                // expect backend to send { available: true/false } or similar
                 if (res.data?.available === false) {
                     setStatus("taken");
                 } else {
@@ -80,7 +76,7 @@ const StudentInfo = () => {
             })
             .catch((error) => {
                 console.error("Username check failed:", error);
-                setStatus("taken"); // fallback: assume taken on error
+                setStatus("taken");
             })
             .finally(() => {
                 setLoading(false);

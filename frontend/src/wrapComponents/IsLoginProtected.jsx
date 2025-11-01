@@ -12,7 +12,7 @@ const IsLoginProtected = ({ children }) => {
                 const backendURL = import.meta.env.VITE_BACKEND_URL;
                 const res = await axios.get(`${backendURL}/api/profile`, {
                     withCredentials: true,
-                    validateStatus: () => true, // prevent axios from throwing for non-200
+                    validateStatus: () => true,
                 });
 
                 if (res.status === 200) {
@@ -26,7 +26,7 @@ const IsLoginProtected = ({ children }) => {
                         navigate("/dashboard")
                     }
                 } else {
-                    // ❌ Not logged in — show children (e.g. login/signup)
+
                     setChecked(true);
                 }
             } catch (err) {
