@@ -431,7 +431,7 @@ export default function Dashboard() {
 
         {
           activeSection === "settings" && (
-            <SettingsSection></SettingsSection>
+            <SettingsSection setActiveSection={setActiveSection}></SettingsSection>
           )
         }
 

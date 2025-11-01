@@ -9,6 +9,7 @@ Route.put("/findAndUpdate", verifyUser, async (req, res) => {
 
         // Merge incoming body into the student document
         // You can structure it to update nested objects properly
+        console.log("findandupdate call");
         const updateData = {
             usernameInfo: { username: req.body.username || student.usernameInfo.username },
             studentInfo: {

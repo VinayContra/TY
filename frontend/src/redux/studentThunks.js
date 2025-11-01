@@ -29,7 +29,7 @@ export const findAndUpdateStudent = createAsyncThunk(
     "student/findAndUpdate",
     async (formData, { rejectWithValue }) => {
         try {
-
+            console.log("hello", API_URL);
             const res = await axios.put(`${API_URL}/student/findAndUpdate`, formData, {
                 withCredentials: true,
             });
@@ -40,6 +40,7 @@ export const findAndUpdateStudent = createAsyncThunk(
                 return rejectWithValue(res.data?.message || "Failed to update student");
             }
         } catch (err) {
+            console.log(err);
             return rejectWithValue(
                 err.response?.data?.message || "Failed to update student"
             );

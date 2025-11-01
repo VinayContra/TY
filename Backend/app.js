@@ -12,15 +12,21 @@ const profileRoute = require('./routes/student.auth.route.js');
 const studentRoute = require("./routes/student.route.js");
 const cookieParser = require('cookie-parser');
 const mailService = require("./services/mail.services.js")
+const fileRoutes = require("./routes/file.save.route.js");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+
 app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
+    origin: process.env.Frontend_Url || "http://localhost:5173", // only one origin key
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type"],
 }));
 
+app.use("/uploads", express.static("uploads"));
 app.use(cookieParser());
 
 app.use(session({
@@ -41,11 +47,11 @@ setupPassport();
 
 
 app.get('/', async (req, res) => {
-
-    res.redirect("http://localhost:5173/login")
+    res.redirect(`${process.env.Frontend_Url}`)
 });
 app.use('/auth', authRoutes);
 app.use("/api", profileRoute)
 app.use("/student", studentRoute);
+app.use("/api/files", fileRoutes);
 
 module.exports = app;

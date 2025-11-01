@@ -4,3 +4,4 @@ and gmail contact
 forgot password and OTP verify
 gmail verifying
 for manual login
+setavtve section in the redux

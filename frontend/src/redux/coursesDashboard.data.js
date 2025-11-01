@@ -16,6 +16,29 @@ export const roadmapData = {
                 "Build end-to-end web applications and prepare for industry-grade development.",
             charges: "₹499 / month",
             locked: false,
+            module: {
+                1: {
+                    name: "HTML, CSS, JavaScript",
+                    markAsDone: false
+                },
+                2: {
+                    name: "NodeJs, Express",
+                    markAsDone: false
+                },
+                3: {
+                    name: "MySQL, Mongo Db",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Middleware, Errors, Database Relationships",
+                    markAsDone: false
+                },
+                5: {
+                    name: "React",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 2,
@@ -28,6 +51,29 @@ export const roadmapData = {
                 "Sharpen coding interview skills and improve competitive programming logic.",
             charges: "₹699 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Programming Basics(Basics, Variable, Datatypes, Conditional Statements, Loops, Methods & Functions",
+                    markAsDone: false
+                },
+                2: {
+                    name: "DSA Beginner Level(Sorting Algorithms, OOPs, Bit Manipulation, Arrays, ArrayList & LinkedList)",
+                    markAsDone: false
+                },
+                3: {
+                    name: "DSA Intermediate Level(Stack, Queue, HashMap & Priority Queue)",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Recursion & Backtracking, Divide & Conquer, Greedy, Trees, Tries",
+                    markAsDone: false
+                },
+                5: {
+                    name: "Graphs, Dynamic Programming, Segment Trees",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 3,
@@ -39,6 +85,24 @@ export const roadmapData = {
                 "Prepare for new-age technologies and project management workflows.",
             charges: "₹799 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Python Programming(Basics, Variables, Datatypes, Loops, Methods & Functions)",
+                    markAsDone: false
+                },
+                2: {
+                    name: "Math & Statistics(Probability, Inferential Statistics & Data Analysis)",
+                    markAsDone: false
+                },
+                3: {
+                    name: "Machine Learning(Linear Regression, ML Algorithms, Random Forest, Clustering & Dockers)",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Deep Learning(MLOPs, NLP, RNN Architecture & Transformers)",
+                    markAsDone: false
+                },
+            }
         },
         {
             id: 4,
@@ -51,6 +115,29 @@ export const roadmapData = {
                 "Develop professional confidence and readiness for placements.",
             charges: "₹299 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Cloud Computing",
+                    markAsDone: false
+                },
+                2: {
+                    name: "Ethical Hacking",
+                    markAsDone: false
+                },
+                3: {
+                    name: "IoT",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Robotics",
+                    markAsDone: false
+                },
+                5: {
+                    name: "Data Science",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 5,
@@ -76,6 +163,29 @@ export const roadmapData = {
                 "Develop scalable web apps and gain confidence with deployment.",
             charges: "₹499 / month",
             locked: false,
+            module: {
+                1: {
+                    name: "HTML, CSS, JavaScript",
+                    markAsDone: false
+                },
+                2: {
+                    name: "NodeJs, Express",
+                    markAsDone: false
+                },
+                3: {
+                    name: "MySQL, Mongo Db",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Middleware, Errors, Database Relationships",
+                    markAsDone: false
+                },
+                5: {
+                    name: "React",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 2,
@@ -87,6 +197,29 @@ export const roadmapData = {
                 "Excel in problem-solving for competitive coding and interviews.",
             charges: "₹699 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Programming Basics(Basics, Variable, Datatypes, Conditional Statements, Loops, Methods & Functions",
+                    markAsDone: false
+                },
+                2: {
+                    name: "DSA Beginner Level(Sorting Algorithms, OOPs, Bit Manipulation, Arrays, ArrayList & LinkedList)",
+                    markAsDone: false
+                },
+                3: {
+                    name: "DSA Intermediate Level(Stack, Queue, HashMap & Priority Queue)",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Recursion & Backtracking, Divide & Conquer, Greedy, Trees, Tries",
+                    markAsDone: false
+                },
+                5: {
+                    name: "Graphs, Dynamic Programming, Segment Trees",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 3,
@@ -98,6 +231,24 @@ export const roadmapData = {
             objective: "Understand modern tech workflows and best practices.",
             charges: "₹799 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Python Programming(Basics, Variables, Datatypes, Loops, Methods & Functions)",
+                    markAsDone: false
+                },
+                2: {
+                    name: "Math & Statistics(Probability, Inferential Statistics & Data Analysis)",
+                    markAsDone: false
+                },
+                3: {
+                    name: "Machine Learning(Linear Regression, ML Algorithms, Random Forest, Clustering & Dockers)",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Deep Learning(MLOPs, NLP, RNN Architecture & Transformers)",
+                    markAsDone: false
+                },
+            }
         },
         {
             id: 4,
@@ -108,6 +259,29 @@ export const roadmapData = {
             objective: "Improve professional presence and leadership qualities.",
             charges: "₹299 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Cloud Computing",
+                    markAsDone: false
+                },
+                2: {
+                    name: "Ethical Hacking",
+                    markAsDone: false
+                },
+                3: {
+                    name: "IoT",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Robotics",
+                    markAsDone: false
+                },
+                5: {
+                    name: "Data Science",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 5,
@@ -132,6 +306,29 @@ export const roadmapData = {
             objective: "Crack technical interviews with ease.",
             charges: "₹699 / month",
             locked: false,
+            module: {
+                1: {
+                    name: "Programming Basics(Basics, Variable, Datatypes, Conditional Statements, Loops, Methods & Functions",
+                    markAsDone: false
+                },
+                2: {
+                    name: "DSA Beginner Level(Sorting Algorithms, OOPs, Bit Manipulation, Arrays, ArrayList & LinkedList)",
+                    markAsDone: false
+                },
+                3: {
+                    name: "DSA Intermediate Level(Stack, Queue, HashMap & Priority Queue)",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Recursion & Backtracking, Divide & Conquer, Greedy, Trees, Tries",
+                    markAsDone: false
+                },
+                5: {
+                    name: "Graphs, Dynamic Programming, Segment Trees",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 2,
@@ -142,6 +339,24 @@ export const roadmapData = {
             objective: "Stay industry ready.",
             charges: "₹799 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Python Programming(Basics, Variables, Datatypes, Loops, Methods & Functions)",
+                    markAsDone: false
+                },
+                2: {
+                    name: "Math & Statistics(Probability, Inferential Statistics & Data Analysis)",
+                    markAsDone: false
+                },
+                3: {
+                    name: "Machine Learning(Linear Regression, ML Algorithms, Random Forest, Clustering & Dockers)",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Deep Learning(MLOPs, NLP, RNN Architecture & Transformers)",
+                    markAsDone: false
+                },
+            }
         },
         {
             id: 3,
@@ -153,6 +368,29 @@ export const roadmapData = {
             objective: "Boost employability readiness.",
             charges: "₹299 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Cloud Computing",
+                    markAsDone: false
+                },
+                2: {
+                    name: "Ethical Hacking",
+                    markAsDone: false
+                },
+                3: {
+                    name: "IoT",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Robotics",
+                    markAsDone: false
+                },
+                5: {
+                    name: "Data Science",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 4,
@@ -176,6 +414,29 @@ export const roadmapData = {
             objective: "Get confident solving coding interview problems.",
             charges: "₹699 / month",
             locked: false,
+            module: {
+                1: {
+                    name: "Programming Basics(Basics, Variable, Datatypes, Conditional Statements, Loops, Methods & Functions",
+                    markAsDone: false
+                },
+                2: {
+                    name: "DSA Beginner Level(Sorting Algorithms, OOPs, Bit Manipulation, Arrays, ArrayList & LinkedList)",
+                    markAsDone: false
+                },
+                3: {
+                    name: "DSA Intermediate Level(Stack, Queue, HashMap & Priority Queue)",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Recursion & Backtracking, Divide & Conquer, Greedy, Trees, Tries",
+                    markAsDone: false
+                },
+                5: {
+                    name: "Graphs, Dynamic Programming, Segment Trees",
+                    markAsDone: false
+                },
+
+            }
         },
         {
             id: 2,
@@ -188,6 +449,24 @@ export const roadmapData = {
                 "Build a strong technical portfolio with practical experience.",
             charges: "₹799 / month",
             locked: true,
+            module: {
+                1: {
+                    name: "Python Programming(Basics, Variables, Datatypes, Loops, Methods & Functions)",
+                    markAsDone: false
+                },
+                2: {
+                    name: "Math & Statistics(Probability, Inferential Statistics & Data Analysis)",
+                    markAsDone: false
+                },
+                3: {
+                    name: "Machine Learning(Linear Regression, ML Algorithms, Random Forest, Clustering & Dockers)",
+                    markAsDone: false
+                },
+                4: {
+                    name: "Deep Learning(MLOPs, NLP, RNN Architecture & Transformers)",
+                    markAsDone: false
+                },
+            }
         },
         {
             id: 3,

@@ -139,9 +139,9 @@ const StudentInfo = () => {
 
         // save data to redux
         dispatch(findAndUpdateStudent(formData));
-        alert("✅ Information saved successfully!");
-
-        navigate("/roadmap");
+        // alert("✅ Information saved successfully!");
+        console.log("submit handler call");
+        // navigate("/roadmap");
     };
 
     return (

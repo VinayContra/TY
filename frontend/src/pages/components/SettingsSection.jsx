@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 
-export default function SettingsSection({ }) {
+export default function SettingsSection({ setActiveSection }) {
 
     const [passwordForm, setPasswordForm] = useState({
         currentPassword: "", newPassword: "", confirmNewPassword: "",
