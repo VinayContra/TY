@@ -25,6 +25,16 @@ const userSchema = new mongoose.Schema({
         semester: { type: String, required: false },
         branch: { type: String, required: false },
     },
+    emailVerification: {
+        isVerified: { type: Boolean, default: false },
+        verificationToken: { type: String, required: false },
+        verificationTokenExpires: { type: Date, required: false },
+    },
+    role: {
+        type: String,
+        enum: ['student', 'admin'],
+        default: 'student',
+    },
 }, { timestamps: true });
 
 module.exports = mongoose.model('User', userSchema);

@@ -14,6 +14,11 @@ const cookieParser = require('cookie-parser');
 const mailService = require("./services/mail.services.js")
 const fileRoutes = require("./routes/file.save.route.js");
 const phaseRoutes = require("./routes/student.course.js");
+const adminRoutes = require("./routes/admin.route.js");
+const companyAuthRoutes = require("./routes/company.auth.route.js");
+const companyJobRoutes = require("./routes/company.job.route.js");
+const studentJobRoutes = require("./routes/student.job.route.js");
+const interviewRoutes = require("./routes/interview.route.js");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -55,6 +60,11 @@ app.use("/api", profileRoute)
 app.use("/student", studentRoute);
 app.use("/api/files", fileRoutes);
 app.use("/api/phases", phaseRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/company/auth", companyAuthRoutes);
+app.use("/api/company/jobs", companyJobRoutes);
+app.use("/api/jobs", studentJobRoutes);
+app.use("/api/interviews", interviewRoutes);
 
 
 module.exports = app;

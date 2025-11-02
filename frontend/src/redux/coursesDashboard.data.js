@@ -16,6 +16,7 @@ export const roadmapData = {
                 "Build end-to-end web applications and prepare for industry-grade development.",
             charges: "₹499 / month",
             locked: false,
+            youtubePlaylistId: "PLDzeHZWIZsTo0wSBcg4-NMIbC0L8evLrD", // Chai Aur Code - Web Development Series
             module: {
                 1: {
                     name: "HTML, CSS, JavaScript",
@@ -51,6 +52,7 @@ export const roadmapData = {
                 "Sharpen coding interview skills and improve competitive programming logic.",
             charges: "₹699 / month",
             locked: true,
+            youtubePlaylistId: "PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA", // DSA Course
             module: {
                 1: {
                     name: "Programming Basics(Basics, Variable, Datatypes, Conditional Statements, Loops, Methods & Functions",
@@ -163,6 +165,7 @@ export const roadmapData = {
                 "Develop scalable web apps and gain confidence with deployment.",
             charges: "₹499 / month",
             locked: false,
+            youtubePlaylistId: "PLDzeHZWIZsTo0wSBcg4-NMIbC0L8evLrD", // Chai Aur Code - Web Development Series
             module: {
                 1: {
                     name: "HTML, CSS, JavaScript",
@@ -197,6 +200,7 @@ export const roadmapData = {
                 "Excel in problem-solving for competitive coding and interviews.",
             charges: "₹699 / month",
             locked: true,
+            youtubePlaylistId: "PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA", // DSA Course
             module: {
                 1: {
                     name: "Programming Basics(Basics, Variable, Datatypes, Conditional Statements, Loops, Methods & Functions",
@@ -306,6 +310,7 @@ export const roadmapData = {
             objective: "Crack technical interviews with ease.",
             charges: "₹699 / month",
             locked: false,
+            youtubePlaylistId: "PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA", // DSA Course
             module: {
                 1: {
                     name: "Programming Basics(Basics, Variable, Datatypes, Conditional Statements, Loops, Methods & Functions",
@@ -414,6 +419,7 @@ export const roadmapData = {
             objective: "Get confident solving coding interview problems.",
             charges: "₹699 / month",
             locked: false,
+            youtubePlaylistId: "PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA", // DSA Course
             module: {
                 1: {
                     name: "Programming Basics(Basics, Variable, Datatypes, Conditional Statements, Loops, Methods & Functions",

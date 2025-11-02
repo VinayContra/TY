@@ -22,6 +22,7 @@ import MyLearningSection from "./components/myLearningSection";
 import ProfileSection from "./components/ProfileSection";
 import PlacementSection from "./components/PlacementSection";
 import IntershipSection from "./components/IntershipSection";
+import CompanyPanel from "./components/CompanyPanel";
 import CoursePage from "./components/CoursePage";
 import NotificationsPanel from "./components/NotificationsPanel";
 import CourseList from "./components/CourseList";
@@ -400,7 +401,7 @@ export default function Dashboard() {
         )}
 
         {activeSection === "placement" && (
-          <PlacementSection></PlacementSection>
+          <CompanyPanel></CompanyPanel>
         )}
 
         {activeSection === "user-profile" && (
